@@ -212,7 +212,6 @@ use.eq <- use.gather %>%
     CPeq = drugdose * 100 / CPpw,
     CPoldeq = drugdose * 100 / CPoldpw) %>%
   mutate(
-    CPneweq = CPeq - CPoldeq,
     IMPeq = drugdose * 150 / IMPpw, 
     DZPeq = drugdose * 5 / DZPpw,
     BPDeq = drugdose * 2 / BPDpw, 
@@ -224,9 +223,13 @@ use.eq[use.eq == Inf] <- NA
 
 # add NoCalc = 1 if no eq values per drug
 use.fixed <- use.eq %>%
-  mutate_at(
-    vars(CPeq:LDeq),
-    ~ ifelse(is.na(.), 0.0, .)
+  mutate(
+    across(CPeq:LDeq),
+    ~ ifelse(is.finite(.), ., 0)
+    )
+  ) %>%
+  mutate(
+    CPneweq = CPeq - CPoldeq
   )
 
 complete <- use.fixed %>%
