@@ -18,6 +18,9 @@ An R code for calculating equivalent doses especially for psychiatry research [1
 
 ## Update history
 
+### Dec 1, 2026
+A minor revision of Calc_medication_equivalent_doses_in_R.R in the R folder.<br>
+
 ### Oct 4, 2025
 A minor revision of medication_list.xlsx in the source folder.<br>
 Edit the R code for the source file.
